@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  rust-core-tests:
+    name: Rust Verifier Core Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run cargo test
+        run: cargo test --workspace
+
+  lean-sandbox-and-docker:
+    name: Zero-Mathlib Lean 4.36.0 Verifier & Cross-Module Regression
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build zero-Mathlib verifier image and run 6-check smoke suite
+        run: |
+          docker build -t lean4-course-verifier:v0.1 -f docker/lean-verifier/Dockerfile .
+          bash scripts/demo-redteam.sh lean4-course-verifier:v0.1

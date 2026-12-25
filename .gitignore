@@ -1,0 +1,16 @@
+.lake/
+lake-packages/
+build/
+*.olean
+*.ilean
+*.trace
+target/
+.cargo/config.toml
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+.env.*
+*.pem
+*.key
