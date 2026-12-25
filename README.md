@@ -31,14 +31,14 @@ This repository splits verification across **two layers — both are required fo
 The included `sample-lean-repo/` (`leanprover/lean4:v4.36.0`) has **zero Mathlib dependencies**, and the demo verifier runs entirely inside Docker — no 10 GB Mathlib cache and no Rust toolchain needed on your machine:
 
 ```bash
-# 1. Build the zero-Mathlib Lean 4.36.0 verifier image
+# 1. Build the zero-Mathlib Lean 4.36.0 verifier image (~3–4 min cold build on a laptop)
 docker build -t lean4-course-verifier:v0.1 -f docker/lean-verifier/Dockerfile .
 
 # 2. Run the 6-check verification, red-team & defense-in-depth smoke suite (~1s compile per check)
 bash scripts/demo-redteam.sh lean4-course-verifier:v0.1
 ```
 
-*(Tested end-to-end on **Linux** (Docker Engine + bash) and **Windows** (Docker Desktop + Git Bash; fresh clone & cold build). macOS has not been verified end-to-end yet. Optional developer tests for the Rust harvester, lexer, span-lock & parser require a Rust toolchain: `cargo test --workspace`, 23 tests.)*
+*(Tested end-to-end on **Linux** (Docker Engine + bash, including GitHub Actions `ubuntu-latest`) and a **clean Windows 11 laptop** (Docker Desktop + Git Bash, zero Rust installed; `241s` cold build, `6/6` pass). macOS has not been verified end-to-end yet. Optional developer tests for the Rust harvester, lexer, span-lock & parser require a Rust toolchain: `cargo test --workspace`, 23 tests.)*
 
 Expected output (measured on an idle 6-core Ryzen 5 5500 over local SSD):
 

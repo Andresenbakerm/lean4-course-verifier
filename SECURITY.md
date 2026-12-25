@@ -4,7 +4,7 @@
 
 ## Reporting a Vulnerability or Soundness Bypass
 
-Please report verifier escapes, axiom-smuggling bypasses, statement-weakening ("eraser") exploits, or container escapes via **GitHub Security Advisories** or repository **Issues**.
+Please report verifier escapes, axiom-smuggling bypasses, statement-weakening ("eraser") exploits, or container escapes privately via **GitHub Private Vulnerability Reporting** (**Security** tab → **Report a vulnerability**). For non-security bugs or feature questions, use repository **Issues**.
 
 Please include a minimal reproduction (for Lean soundness bypasses, the exact `.lean` submission and target declaration).
 
